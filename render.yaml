@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: motioncraft-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MAGIC_HOUR_API_KEY
+        sync: false
+      - key: GENERATIONS_PER_HOUR
+        value: 3
