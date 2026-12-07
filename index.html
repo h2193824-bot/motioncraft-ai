@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="MotionCraft AI — अपनी फोटो को शानदार AI वीडियो में बदलें।">
+  <title>MotionCraft AI — Image to Video Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b14;--panel:#121625;--line:#252d43;--muted:#9ba6bd;--text:#f5f7ff;--a:#9b8cff;--b:#45d6c5}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#242044 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{max-width:1100px;margin:auto;padding:26px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:38px}.brand{font-weight:900;font-size:21px;letter-spacing:-.6px}.brand span{color:var(--a)}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:11px;letter-spacing:.7px}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-2px;margin:0 0 14px}.grad{background:linear-gradient(90deg,#b7aaff,#5ee4d4);-webkit-background-clip:text;background-clip:text;color:transparent}.intro{color:var(--muted);max-width:680px;margin:0 0 30px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:rgba(18,22,37,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 60px #0003}.heading{font-size:16px;font-weight:800;margin:0 0 15px}
+    .drop{display:flex;min-height:230px;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:1.5px dashed #48516c;border-radius:15px;background:#0d1120;cursor:pointer;overflow:hidden;padding:15px}.drop:hover,.drop:focus-within{border-color:var(--a)}.drop img{max-width:100%;max-height:270px;object-fit:contain;border-radius:10px}.drop strong{margin-top:10px}.drop small{color:var(--muted)}.upload-icon{font-size:40px;color:var(--a)}input[type=file]{display:none}label{display:block;font-weight:700;margin:17px 0 8px}textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#0b1020;color:var(--text);padding:13px;font:inherit;outline:none}textarea{min-height:125px;resize:vertical}textarea:focus,select:focus{border-color:var(--a)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{color:var(--muted);font-size:12px;margin-top:7px}.btn{border:0;border-radius:12px;background:linear-gradient(100deg,#8977ff,#47cfc1);color:#080b14;font-weight:900;font-size:15px;padding:14px 18px;width:100%;margin-top:19px;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.result{min-height:390px;display:flex;align-items:center;justify-content:center;text-align:center;background:#0b1020;border:1px solid var(--line);border-radius:15px;padding:15px;overflow:hidden}.result video{width:100%;max-height:480px;border-radius:10px;background:#000}.empty{color:var(--muted);max-width:270px}.empty .big{font-size:46px;margin-bottom:10px}.status{color:var(--b);font-size:13px;margin-top:13px;min-height:20px;overflow-wrap:anywhere}.download{display:none;color:#b9adff;font-weight:800;text-decoration:none;margin-top:14px}.foot{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}.error{color:#ff9292}.note{background:#171d30;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:12px;margin-top:14px}.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin-top:13px}.check input{accent-color:#9b8cff;width:17px;height:17px}.subtle{color:var(--muted);font-size:12px;margin-top:8px}.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.preset{border:1px solid var(--line);background:#171d30;color:#dce2f5;border-radius:999px;padding:8px 11px;font:inherit;font-size:12px;cursor:pointer}.preset:hover{border-color:var(--a)}.mini{border:1px solid var(--line);background:#171d30;color:#dce2f5;border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer;margin-top:10px}.tools{display:flex;justify-content:space-between;align-items:center;gap:8px}.counter{color:var(--muted);font-size:11px;text-align:right;margin-top:5px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.top{margin-bottom:28px}.panel{padding:16px}.result{min-height:260px}.wrap{padding-top:19px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">✦ MotionCraft <span>AI</span></div><div class="pill">IMAGE → VIDEO STUDIO</div></header>
+  <h1>आपकी फोटो को दें<br><span class="grad">एक नई ज़िंदगी।</span></h1>
+  <p class="intro">अपनी फोटो अपलोड करें, बताएं कि उसमें कैसी हलचल चाहिए और AI से सिनेमैटिक वीडियो बनाएं।</p>
+  <main class="layout">
+    <section class="panel">
+      <h2 class="heading">01 · अपनी फोटो चुनें</h2>
+      <label class="drop" id="dropZone" for="imageInput">
+        <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
+        <div id="placeholder"><div class="upload-icon">＋</div><strong>फोटो यहाँ चुनें या टैप करें</strong><small>JPG, PNG या WEBP · अधिकतम 15 MB</small></div>
+        <img id="preview" alt="आपकी चुनी हुई फोटो" hidden>
+      </label>
+      <div class="tools"><span class="hint">फोटो चुनने के बाद यहाँ preview दिखेगा।</span><button class="mini" id="clearPhoto" type="button">फोटो हटाएँ</button></div>
+      <label for="prompt">02 · वीडियो में क्या होना चाहिए?</label>
+      <textarea id="prompt" maxlength="1500" placeholder="उदाहरण: व्यक्ति धीरे से मुस्कुराए, बालों में हल्की हवा चले, कैमरा धीरे-धीरे पास आए।">The subject gently smiles and blinks naturally. A soft breeze moves the hair and clothes. Slow cinematic camera push-in, realistic natural motion, preserve the original face and identity.</textarea>
+      <div class="tools"><span class="hint">बेहतर परिणाम के लिए मूवमेंट और कैमरा एंगल लिखें।</span><span class="counter" id="promptCount">0/1500</span></div>
+      <div class="presets" aria-label="तैयार prompt चुनें"><button class="preset" type="button" data-prompt="The subject smiles naturally and blinks. A gentle breeze moves the hair and clothes. Slow cinematic camera push-in. Preserve the original face and identity.">😊 नैचुरल स्माइल</button><button class="preset" type="button" data-prompt="The subject slowly turns their head toward the camera, with natural blinking and subtle breathing. Smooth realistic movement, stable camera, preserve identity.">🎬 धीरे मुड़ें</button><button class="preset" type="button" data-prompt="A gentle cinematic camera orbit around the subject. The subject remains natural and mostly still, with subtle hair and clothing movement. Preserve face and identity.">📸 कैमरा मूवमेंट</button><button class="preset" type="button" data-prompt="The subject gives a gentle friendly wave and smiles naturally. Smooth realistic hand movement, soft breeze, preserve the original face and identity.">👋 हाथ हिलाएँ</button></div>
+      <div class="row">
+        <div><label>03 · अवधि</label><div class="note" style="margin:0">3 सेकंड · कम-क्रेडिट preset</div></div>
+        <div><label>04 · क्वालिटी</label><div class="note" style="margin:0">480p · स्टैंडर्ड</div></div>
+      </div>
+      <div class="hint">फ्री ट्रायल में AI साउंड बंद रहेगा ताकि कम क्रेडिट खर्च हों।</div>
+      <button class="btn" id="generateBtn">✦ AI वीडियो बनाएं</button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="note">फ्री शुरुआत: Magic Hour के नए अकाउंट के ट्रायल क्रेडिट से 3 सेकंड का 480p वीडियो बनाएं। ट्रायल क्रेडिट सीमित हैं; खत्म होने पर जनरेशन रुक जाएगी। कोई ऑटो-भुगतान नहीं होगा।</div>
+    </section>
+    <section class="panel">
+      <h2 class="heading">आपका वीडियो</h2>
+      <div class="result" id="result"><div class="empty"><div class="big">▶</div><strong>आपका वीडियो यहाँ दिखाई देगा</strong><br><small>पहले फोटो और प्रॉम्प्ट चुनें।</small></div></div>
+      <a class="download" id="download" href="#" target="_blank" rel="noopener">↓ वीडियो डाउनलोड / खोलें</a>
+      <p class="subtle">जनरेशन में कुछ मिनट लग सकते हैं। पेज खुला रखें। तैयार वीडियो को तुरंत डाउनलोड कर लें।</p>
+    </section>
+  </main>
+  <p class="foot">MotionCraft AI · आपकी API Key ब्राउज़र में नहीं, केवल सर्वर पर रहती है। फ्री ट्रायल क्रेडिट सीमित हैं। केवल अपनी या अनुमति-प्राप्त फोटो अपलोड करें।</p>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const imageInput = $('imageInput'), preview = $('preview'), placeholder = $('placeholder');
+  const statusEl = $('status'), button = $('generateBtn'), result = $('result'), download = $('download');
+  let selectedFile = null, previewUrl = null;
+  const promptBox = $('prompt'), promptCount = $('promptCount');
+  function updatePromptCount(){ promptCount.textContent = `${promptBox.value.length}/1500`; }
+  updatePromptCount();
+  promptBox.addEventListener('input', updatePromptCount);
+  document.querySelectorAll('[data-prompt]').forEach((item) => item.addEventListener('click', () => { promptBox.value = item.dataset.prompt; updatePromptCount(); promptBox.focus(); }));
+  $('clearPhoto').addEventListener('click', () => { selectedFile = null; imageInput.value = ''; preview.hidden = true; preview.removeAttribute('src'); placeholder.hidden = false; if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = null; statusEl.textContent = 'फोटो हटा दी गई।'; statusEl.className = 'status'; });
+
+  imageInput.addEventListener('change', () => {
+    const file = imageInput.files?.[0];
+    if (!file) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) return showError('कृपया JPG, PNG या WEBP फोटो चुनें।');
+    if (file.size > 15 * 1024 * 1024) return showError('फोटो 15 MB से छोटी होनी चाहिए।');
+    selectedFile = file;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl; preview.hidden = false; placeholder.hidden = true;
+    statusEl.textContent = ''; statusEl.className = 'status';
+  });
+
+  $('dropZone').addEventListener('dragover', (event) => { event.preventDefault(); });
+  $('dropZone').addEventListener('drop', (event) => {
+    event.preventDefault();
+    const file = event.dataTransfer?.files?.[0];
+    if (!file) return;
+    const transfer = new DataTransfer(); transfer.items.add(file); imageInput.files = transfer.files;
+    imageInput.dispatchEvent(new Event('change'));
+  });
+
+  button.addEventListener('click', async () => {
+    const prompt = $('prompt').value.trim();
+    if (!selectedFile) return showError('पहले अपनी फोटो अपलोड करें।');
+    if (prompt.length < 5) return showError('कृपया थोड़ा विस्तृत वीडियो प्रॉम्प्ट लिखें।');
+    const form = new FormData(); form.append('image', selectedFile); form.append('prompt', prompt);
+    button.disabled = true; button.textContent = '⏳ AI वीडियो शुरू हो रहा है...';
+    statusEl.textContent = 'फोटो अपलोड हो रही है और AI वीडियो जॉब शुरू हो रहा है…'; statusEl.className = 'status';
+    download.style.display = 'none';
+    result.innerHTML = '<div class="empty"><div class="big">✦</div><strong>AI वीडियो तैयार कर रहा है…</strong><br><small>इसमें कुछ मिनट लग सकते हैं।</small></div>';
+    try {
+      const response = await fetch('/api/generate', { method: 'POST', body: form });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || `रिक्वेस्ट पूरी नहीं हुई (${response.status})`);
+      if (!data.projectId) throw new Error('AI प्रोजेक्ट ID प्राप्त नहीं हुई।');
+      statusEl.textContent = 'AI वीडियो कतार में है। कृपया पेज खुला रखें…';
+      let finished = false;
+      for (let attempt = 0; attempt < 90; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 7000));
+        const check = await fetch(`/api/status/${encodeURIComponent(data.projectId)}`);
+        const state = await check.json().catch(() => ({}));
+        if (!check.ok) throw new Error(state.error || 'वीडियो की स्थिति जाँचने में समस्या आई।');
+        if (state.status === 'complete' && state.videoUrl) {
+          const video = document.createElement('video'); video.src = state.videoUrl; video.controls = true; video.playsInline = true; video.preload = 'metadata';
+          result.replaceChildren(video); download.href = state.videoUrl; download.style.display = 'inline-block';
+          statusEl.textContent = `वीडियो तैयार है! ${state.creditsCharged ? `खर्च क्रेडिट: ${state.creditsCharged}` : ''}`;
+          statusEl.className = 'status'; finished = true; break;
+        }
+        if (state.status === 'error' || state.status === 'canceled') throw new Error(state.error || 'AI वीडियो जनरेशन पूरी नहीं हो सकी।');
+        statusEl.textContent = state.status === 'rendering' ? 'वीडियो रेंडर हो रहा है… कृपया प्रतीक्षा करें।' : 'वीडियो कतार में है… कृपया प्रतीक्षा करें।';
+      }
+      if (!finished) throw new Error('वीडियो बनने में अपेक्षा से अधिक समय लगा। बाद में दोबारा स्थिति जाँचें।');
+    } catch (error) {
+      showError(error.message || 'वीडियो नहीं बन पाया।');
+      result.innerHTML = '<div class="empty"><div class="big">!</div><strong>वीडियो नहीं बन पाया</strong><br><small>ऊपर दिखाया गया संदेश देखें।</small></div>';
+    } finally { button.disabled = false; button.textContent = '✦ फिर से वीडियो बनाएं'; }
+  });
+  function showError(message) { statusEl.textContent = message; statusEl.className = 'status error'; }
+</script>
+</body>
+</html>
